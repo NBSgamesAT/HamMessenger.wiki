@@ -29,3 +29,24 @@ The HamGo Version is a 2 byte long (16bit) number giving away the version of the
 
 ### Sequence Counter
 The Sequence Counter is a 8 byte long number, randomly generated for each message. This should make it possible to tell if a message is being received twice.
+
+### TTL
+Time to live. Just set it too 0xfe and everything should be fine
+
+### Flags
+Just set it to 0x00 and everything should be fine.
+
+### Source Length
+2 Bytes Long specifies how long the source is going to be.
+
+### Source
+The call of the sender in utf8 encoding. The the size of the byte array for the source length.
+
+### Contact Type
+The contact type is a number that can stop your message to appear valid. Sorry but you have to set it to 0x01 in order for the protocol to work right now
+
+### Contact Length
+The Contact Length in two bytes
+
+### Contact
+The Contact/Destination of the message
