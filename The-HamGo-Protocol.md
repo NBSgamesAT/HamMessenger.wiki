@@ -25,10 +25,10 @@ Here is a quick list of all the values in the protocols message
 
 
 ### HamGo Version
-The HamGo Version is a 2 byte long (16bit) number giving away the version of the protocol. This value should be 1 or 2.
+The HamGo Version is a 2 byte long (16bit) number giving away the version of the protocol. This value should be 1 or 2. **Highest Byte Last**
 
 ### Sequence Counter
-The Sequence Counter is a 8 byte long number, randomly generated for each message. This should make it possible to tell if a message is being received twice.
+The Sequence Counter is a 8 byte long number, randomly generated for each message. This should make it possible to tell if a message is being received twice.**Highest Byte last**
 
 ### TTL
 Time to live. Just set it too 0xfe and everything should be fine
@@ -38,15 +38,16 @@ Just set it to 0x00 and everything should be fine.
 
 ### Source Length
 2 Bytes Long specifies how long the source is going to be.
+**Highest Byte Last**
 
 ### Source
-The call of the sender in utf8 encoding. The the size of the byte array for the source length.
+The call of the sender in utf8 encoding. The the size of the byte array for the source length. **Don't reverse the array**
 
 ### Contact Type
 The contact type is a number that can stop your message to appear valid. Sorry but you have to set it to 0x01 in order for the protocol to work right now
 
 ### Contact Length
-The Contact Length in two bytes
+The Contact Length in two bytes **Highest Byte Last**
 
 ### Contact
-The Contact/Destination of the message
+The Contact/Destination of the message in a UTF8 encoded way. **Don't reverse any off the strings**
